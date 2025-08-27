@@ -71,7 +71,7 @@ ROOT_URLCONF = 'shop.urls'
 TEMPLATES = [
    {
        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-       'DIRS': [],
+       'DIRS': [os.path.join(BASE_DIR, 'catalogue','registration','templates')],
        'APP_DIRS': True,
        'OPTIONS': {
            'context_processors': [
@@ -85,6 +85,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'shop.wsgi.application'
 
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
@@ -132,6 +133,11 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+LOGIN_URL = '/products/login/'
+LOGIN_REDIRECT_URL = '/catalogue/products'
+LOGOUT_REDIRECT_URL = '/accounts/login/'
 
 
 # Default primary key field type
